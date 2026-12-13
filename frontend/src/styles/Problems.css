@@ -1,0 +1,664 @@
+
+.problems-layout {
+    display: flex;
+    min-height: 100vh;
+    background: #F5EBFA;
+    font-family: Arial, sans-serif;
+}
+
+/* Sidebar */
+.problems-sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #49225B 0%, #6E3482 55%, #49225B 100%);
+    color: white;
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.problems-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+    margin-bottom: 45px;
+    color: #E7DBEF;
+}
+
+.problems-logo h2 {
+    font-size: 23px;
+}
+
+.problems-sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.problems-sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 12px;
+    color: #E7DBEF;
+    text-decoration: none;
+    border-radius: 9px;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.problems-sidebar nav a:hover,
+.problems-sidebar nav a.active {
+    background: linear-gradient(135deg, #A56ABD, #865D9B);
+    color: white;
+    box-shadow: 0 4px 12px rgba(30, 10, 40, 0.2);
+}
+
+.problems-logout {
+    margin-top: auto;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 12px;
+    border: none;
+    border-radius: 9px;
+    background: transparent;
+    color: #E7DBEF;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.25s ease;
+}
+
+.problems-logout:hover {
+    background: #A56ABD;
+    color: white;
+}
+
+/* Sidebar profile */
+.problems-sidebar-bottom {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.problems-sidebar-bottom .sidebar-user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 10px;
+    margin-bottom: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.problems-sidebar-bottom .sidebar-user-avatar {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #A56ABD, #865D9B);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.problems-sidebar-bottom .sidebar-user-info {
+    min-width: 0;
+}
+
+.problems-sidebar-bottom .sidebar-user-info h4 {
+    color: white;
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.problems-sidebar-bottom .sidebar-user-info p {
+    color: #E7DBEF;
+    font-size: 11px;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Main content */
+.problems-main {
+    flex: 1;
+    min-width: 0;
+    padding: 35px;
+}
+
+.problems-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.problems-header h1 {
+    color: #49225B;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.problems-header p {
+    color: #865D9B;
+    font-size: 14px;
+}
+
+/* Add problem button */
+.add-problem-button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #6E3482, #A56ABD);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(110, 52, 130, 0.2);
+    transition: 0.25s ease;
+}
+
+.add-problem-button:hover,
+.save-problem-button:hover {
+    background: linear-gradient(135deg, #49225B, #6E3482);
+    transform: translateY(-1px);
+}
+
+/* Topic filter chips */
+.problem-topic-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.topic-filter {
+    padding: 10px 17px;
+    border: 1px solid #D9C5E5;
+    border-radius: 25px;
+    background: #FFFFFF;
+    color: #865D9B;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.25s ease;
+}
+
+.topic-filter:hover {
+    border-color: #A56ABD;
+    color: #49225B;
+    background: #F9F3FC;
+}
+
+.topic-filter.active {
+    background: linear-gradient(135deg, #49225B, #6E3482);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 4px 10px rgba(73, 34, 91, 0.2);
+}
+
+/* Search and dropdown filters */
+.problem-filter-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 15px;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.problem-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1px solid #E7DBEF;
+    border-radius: 10px;
+    padding: 0 15px;
+    height: 50px;
+    color: #865D9B;
+    margin-bottom: 0;
+    box-shadow: 0 3px 12px rgba(73, 34, 91, 0.04);
+}
+
+.problem-search input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #49225B;
+    background: transparent;
+}
+
+.problem-search input::placeholder {
+    color: #A690B0;
+}
+
+.problem-filter-select {
+    width: 100%;
+    height: 50px;
+    padding: 0 14px;
+    border: 1px solid #E7DBEF;
+    border-radius: 10px;
+    outline: none;
+    background: white;
+    color: #49225B;
+    font-size: 14px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(73, 34, 91, 0.04);
+    transition: 0.2s ease;
+}
+
+.problem-filter-select:focus {
+    border-color: #A56ABD;
+    box-shadow: 0 0 0 3px rgba(165, 106, 189, 0.13);
+}
+
+/* Problem form */
+.problem-form-card {
+    background: linear-gradient(145deg, #FFFFFF, #F9F3FC);
+    border: 1px solid #E7DBEF;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 18px rgba(73, 34, 91, 0.06);
+}
+
+.form-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.form-heading h2 {
+    color: #49225B;
+    font-size: 19px;
+}
+
+.form-heading button {
+    border: none;
+    background: transparent;
+    color: #865D9B;
+    cursor: pointer;
+}
+
+.form-heading button:hover {
+    color: #49225B;
+}
+
+.problem-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.problem-form-grid label,
+.notes-field label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #49225B;
+    margin-bottom: 8px;
+}
+
+.problem-form-grid input,
+.problem-form-grid select,
+.notes-field textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #D9C5E5;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    background: white;
+    color: #49225B;
+    transition: 0.2s ease;
+}
+
+.problem-form-grid input:focus,
+.problem-form-grid select:focus,
+.notes-field textarea:focus {
+    border-color: #A56ABD;
+    box-shadow: 0 0 0 3px rgba(165, 106, 189, 0.13);
+}
+
+.notes-field {
+    margin-top: 20px;
+}
+
+.notes-field textarea {
+    resize: vertical;
+}
+
+.save-problem-button {
+    margin-top: 20px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(135deg, #6E3482, #A56ABD);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(110, 52, 130, 0.18);
+    transition: 0.25s ease;
+}
+
+/* Problem list */
+.problem-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.problem-list-header h2 {
+    font-size: 19px;
+    color: #49225B;
+}
+
+.problem-list-header span {
+    font-size: 13px;
+    color: #865D9B;
+}
+
+/* Table */
+.problem-table-wrapper {
+    overflow-x: auto;
+    background: white;
+    border: 1px solid #E7DBEF;
+    border-radius: 13px;
+    box-shadow: 0 5px 18px rgba(73, 34, 91, 0.05);
+}
+
+.problem-table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.problem-table th {
+    background: linear-gradient(135deg, #F5EBFA, #E7DBEF);
+    padding: 16px;
+    color: #6E3482;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.problem-table td {
+    padding: 16px;
+    border-top: 1px solid #F0E7F5;
+    color: #5D4568;
+    font-size: 13px;
+}
+
+.problem-table tbody tr {
+    transition: background 0.2s ease;
+}
+
+.problem-table tbody tr:hover {
+    background: #FCF9FE;
+}
+
+.problem-table td a {
+    color: #865D9B;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.problem-table td a:hover {
+    color: #49225B;
+    text-decoration: underline;
+}
+
+/* Difficulty and status badges */
+.difficulty-badge,
+.status-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.difficulty-badge.easy {
+    background: #E3F4E8;
+    color: #287A46;
+}
+
+.difficulty-badge.medium {
+    background: #FFF1D6;
+    color: #A66A12;
+}
+
+.difficulty-badge.hard {
+    background: #FCE4E8;
+    color: #B8324A;
+}
+
+.status-badge.solved {
+    background: #E3F4E8;
+    color: #287A46;
+}
+
+.status-badge.attempted {
+    background: #E8E0F5;
+    color: #6E3482;
+}
+
+.status-badge.revisit {
+    background: #FFF1D6;
+    color: #A66A12;
+}
+
+/* Actions */
+.problem-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.problem-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px;
+    border: none;
+    border-radius: 7px;
+    background: #F1E8F6;
+    color: #6E3482;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.problem-actions button:hover {
+    background: #E7DBEF;
+    color: #49225B;
+}
+
+/* Empty state */
+.empty-problems {
+    text-align: center;
+    padding: 35px !important;
+    color: #865D9B !important;
+    line-height: 2;
+}
+
+.reset-problem-filters {
+    margin-top: 12px;
+    padding: 9px 17px;
+    border: 1px solid #A56ABD;
+    border-radius: 8px;
+    background: #F5EBFA;
+    color: #6E3482;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.reset-problem-filters:hover {
+    background: #6E3482;
+    color: white;
+}
+
+/* Messages */
+.success-message {
+    color: #287A46;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.error-message {
+    color: #C03952;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* Responsive */
+@media (max-width: 1000px) {
+    .problem-filter-row {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .problem-search {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 900px) {
+    .problems-sidebar {
+        width: 210px;
+    }
+
+    .problems-main {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 650px) {
+    .problems-layout {
+        flex-direction: column;
+    }
+
+    .problems-sidebar {
+        width: 100%;
+        padding: 18px;
+    }
+
+    .problems-logo {
+        margin-bottom: 20px;
+    }
+
+    .problems-sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .problems-sidebar-bottom {
+        padding-top: 12px;
+    }
+
+    .problems-logout {
+        margin-top: 10px;
+    }
+
+    .problems-main {
+        padding: 20px;
+    }
+
+    .problems-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .problem-topic-filters {
+        gap: 8px;
+    }
+
+    .topic-filter {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .problem-filter-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .problem-search {
+        grid-column: auto;
+    }
+
+    .problem-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .problem-form-card {
+        padding: 18px;
+    }
+
+    .problem-list-header {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}
+
+/* Problem list header with CSV export */
+
+.problem-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.problem-list-header > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.export-csv-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 17px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #A56ABD, #6E3482);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.export-csv-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #6E3482, #49225B);
+    transform: translateY(-1px);
+}
+
+.export-csv-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 650px) {
+    .problem-list-header {
+        align-items: flex-start;
+    }
+
+    .export-csv-button {
+        width: 100%;
+    }
+}
