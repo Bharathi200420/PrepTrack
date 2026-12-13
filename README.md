@@ -1,10 +1,14 @@
 # PrepTrack – Placement Preparation Tracker
 
-PrepTrack is a full-stack web application designed to help students organize their placement preparation and job activities in one place.
+## 1. Project Description
 
-It provides tools to track coding practice, monitor daily goals, revise previously solved problems, analyze performance, prepare for mock tests, and manage job applications.
+PrepTrack is a full-stack MERN web application designed to help students organize their placement preparation and job application activities in one place.
 
-## Features
+It provides tools to track coding practice, monitor daily goals, revise previously solved problems, analyze performance, prepare for mock tests, and manage placement drives and off-campus job applications.
+
+The main objective of PrepTrack is to provide a centralized platform that helps students monitor their preparation progress and manage their placement journey efficiently.
+
+## 2. Features and Functionality
 
 ### 1. User Authentication
 - User registration and login.
@@ -68,7 +72,7 @@ It provides tools to track coding practice, monitor daily goals, revise previous
 - Change account password.
 - Delete account.
 
-## Technology Stack
+## 3. Technology Stack
 
 | Layer | Technologies |
 |---|---|
@@ -78,12 +82,25 @@ It provides tools to track coding practice, monitor daily goals, revise previous
 | Authentication | JWT, bcrypt |
 | API Communication | Axios |
 | Icons | Lucide React |
-| Development Tools | Visual Studio Code, Postman, Git |
+| Development Tools | Visual Studio Code, Postman, Git, Code0 |
 
-## Project Structure
+## 4. Application Architecture
 
-```text
-PrepTrack1/
+PrepTrack follows a three-layer client-server architecture using the MERN stack.
+
+- **Presentation Layer:** React.js provides the user interface and application features.
+- **Application Layer:** Node.js and Express.js handle API requests, business logic, authentication, and validation.
+- **Data Layer:** MongoDB stores user accounts, coding problems, revision records, mock tests, company drives, and job applications.
+
+Axios is used for communication between the frontend and backend. Mongoose handles database operations.
+
+### Architecture Diagram
+
+![PrepTrack Application Architecture](screenshots/Architecture.png)
+
+## 5. Project Structure
+
+PrepTrack/
 │
 ├── backend/
 │   ├── config/
@@ -105,26 +122,42 @@ PrepTrack1/
 │   │   └── index.js
 │   └── package.json
 │
+├── Screenshots/
+│   ├── Analytics1.png
+│   ├── Analytics2.png
+│   ├── Dashboard1.png
+│   ├── Dashboard2.png
+│   ├── Dashboard3.png
+│   ├── Dashboard4.png
+│   ├── Drive.png
+│   ├── Login.png
+│   ├── Mock1.png
+│   ├── Mock2.png
+│   ├── Problem.png
+│   ├── Registration.png
+│   └── Revision.png
+│
+├── .gitignore
 └── README.md
-```
 
-*The structure above is an overview; adjust folder names to match the actual project.*
 
-## Installation and Setup
+## 6. Installation and Setup
 
 ### Prerequisites
+
 - Node.js and npm
 - MongoDB or MongoDB Atlas account
 - Visual Studio Code
+- Git
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd PrepTrack1
+git clone https://github.com/Bharathi200420/PrepTrack.git
+cd PrepTrack
 ```
 
-### 2. Backend Setup
+### Step 2: Backend Setup
 
 ```bash
 cd backend
@@ -139,13 +172,13 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secret_key
 ```
 
-Start the backend server:
+Start the backend server using the script configured in `backend/package.json`:
 
 ```bash
 npm start
 ```
 
-### 3. Frontend Setup
+### Step 3: Frontend Setup
 
 Open another terminal:
 
@@ -155,21 +188,159 @@ npm install
 npm start
 ```
 
-The React application will run at:
+### Application URLs
+
+Frontend:
 
 ```text
 http://localhost:3000
 ```
 
-The backend API will run at:
+Backend:
 
 ```text
 http://localhost:5000
 ```
 
-*Use the actual backend start script configured in your `package.json`.*
+## 7. Screenshots and Demonstration
 
-## Application Workflow
+The following screenshots showcase the user interface and major functionalities of PrepTrack.
+
+### 7.1 User Authentication
+
+**Login Page**
+
+![Login Page](Screenshots/Login.png)
+
+**Registration Page**
+
+![Registration Page](Screenshots/Registration.png)
+
+### 7.2 Dashboard
+
+The dashboard provides an overview of placement preparation, coding progress, daily goals, streaks, and achievements.
+
+![Dashboard Overview](Screenshots/Dashboard1.png)
+
+![Dashboard Statistics](Screenshots/Dashboard2.png)
+
+![Dashboard Progress](Screenshots/Dashboard3.png)
+
+![Dashboard Achievements](Screenshots/Dashboard4.png)
+
+### 7.3 Coding Problem Management
+
+Manage coding problems, track solving status, and organize preparation activities.
+
+![Coding Problems](Screenshots/Problem.png)
+
+### 7.4 Smart Revision System
+
+Review previously solved problems and manage revision activities.
+
+![Revision Tracker](Screenshots/Revision.png)
+
+### 7.5 Mock Test Management
+
+Record mock test performance and monitor test history.
+
+![Mock Test Management](Screenshots/Mock1.png)
+
+![Mock Test History](Screenshots/Mock2.png)
+
+### 7.6 Company Drive Management
+
+Manage placement drives, application details, and interview preparation.
+
+![Company Drives](Screenshots/Drive.png)
+
+### 7.7 Analytics and Performance Tracking
+
+Analyze coding performance and monitor overall placement preparation progress.
+
+![Analytics Overview](Screenshots/Analytics1.png)
+
+![Analytics Details](Screenshots/Analytics2.png)
+
+## 8. AI Development Experience – Code0
+
+## AI Development Experience – Code0
+
+Code0 was used during the development of PrepTrack to assist with understanding the project structure, reviewing the existing implementation, and identifying potential improvements.
+
+It supported development activities involving project analysis, bug identification, security review, UI/UX evaluation, and performance optimization.
+
+The suggestions provided by Code0 were evaluated against the existing codebase. I reviewed the proposed changes, checked their impact on existing functionality, and independently verified the relevant implementations before accepting changes.
+
+Code0 served as a development assistant, while the final implementation decisions, testing, and validation were carried out as part of the development process.
+
+## 9. Code0 – AI-Assisted Development Activities
+
+The following prompts were used to get AI assistance while reviewing and improving the PrepTrack application.
+
+### 1. Complete Project Review
+**Prompt:** Act as a senior full-stack developer and review the complete PrepTrack project, including the React frontend, Node.js and Express.js backend, and MongoDB database.
+
+Areas covered:
+- Project architecture and folder structure.
+- Frontend and backend integration.
+- API endpoints and functionality.
+- Authentication and authorization.
+- Database schemas and relationships.
+- Error handling, code quality, and security vulnerabilities.
+
+### 2. Complete Bug Audit
+**Prompt:** Perform a complete bug audit of the PrepTrack application and identify root causes and possible fixes.
+
+Areas covered:
+- React rendering errors.
+- API failures and state management.
+- Authentication problems.
+- Database errors.
+- Date and time calculations.
+- Revision scheduling.
+- Goal tracking and analytics.
+- Responsive design issues.
+
+### 3. Security Audit
+**Prompt:** Perform a security audit of the PrepTrack application and classify vulnerabilities according to severity.
+
+Areas covered:
+- JWT authentication and token handling.
+- Password hashing.
+- Protected routes and authorization.
+- User data isolation.
+- Input validation.
+- MongoDB injection vulnerabilities.
+- API security.
+- Environment variable handling.
+- Sensitive information exposure.
+
+### 4. UI/UX Review
+**Prompt:** Review the complete PrepTrack frontend as a professional UI/UX designer and recommend improvements for a modern SaaS application.
+
+Areas covered:
+- Dashboard and sidebar navigation.
+- Coding problems and goal tracker.
+- Revision tracker and analytics.
+- Profile page, forms, and buttons.
+- Loading and empty states.
+- Mobile responsiveness.
+
+**Design constraint:** Maintain the existing purple-only color theme without introducing other accent colors.
+
+### 5. Performance Optimization
+**Prompt:** Analyze PrepTrack performance and identify bottlenecks without changing existing functionality.
+
+Areas covered:
+- React component rendering.
+- Unnecessary API requests.
+- Backend response times.
+- MongoDB query optimization.
+- Pagination and caching opportunities.
+- Large component structures.
+
+## 10. Application Workflow
 
 1. Register a new account or log in.
 2. Set a daily coding goal.
@@ -185,7 +356,7 @@ http://localhost:5000
 
 ## Security
 
-- Passwords are hashed before storage.
+- Passwords are hashed before storage using bcrypt.
 - JWT authentication protects private API routes.
 - User-specific records are associated with authenticated accounts.
 - Environment variables are used for sensitive configuration.
@@ -199,5 +370,6 @@ http://localhost:5000
 
 ## Author
 
-**Bharathi S.**
+**Bharathi S**
 
+GitHub: [Bharathi200420](https://github.com/Bharathi200420)
