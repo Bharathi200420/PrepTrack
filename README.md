@@ -100,29 +100,7 @@ Axios is used for communication between the frontend and backend. Mongoose handl
 
 ### Architecture Diagram
 
-```mermaid
-flowchart TD
-    A[Student / User]
-    B[Frontend Layer<br/>React.js]
-    C[Backend Layer<br/>Node.js + Express.js]
-    D[Database Layer<br/>MongoDB]
-
-    A --> B
-    B -->|HTTP Requests / JSON| C
-    C -->|JSON Responses| B
-    C -->|Mongoose Database Operations| D
-
-    B --- B1[Dashboard]
-    B --- B2[Coding Problems]
-    B --- B3[Revision Tracker]
-    B --- B4[Mock Tests]
-    B --- B5[Company Drives]
-    B --- B6[Job Applications]
-
-    C --- C1[API Routes and Controllers]
-    C --- C2[JWT Authentication]
-    C --- C3[bcrypt Password Hashing]
-```
+![Login Page](Screenshots/Architecture.png)
 
 ---
 
@@ -137,6 +115,8 @@ PrepTrack/
 │   ├── middleware/
 │   ├── models/
 │   ├── routes/
+│   ├── test/
+│   ├── utils/
 │   ├── server.js
 │   └── package.json
 │
@@ -200,7 +180,8 @@ Create a `.env` file inside the backend folder:
 ```env
 PORT=5000
 MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
+JWT_SECRET=generate_a_random_secret_at_least_32_characters_long
+FRONTEND_URL=http://localhost:3000
 ```
 
 Start the backend server using the script configured in `backend/package.json`:
@@ -219,6 +200,12 @@ npm install
 npm start
 ```
 
+For a non-local backend, create `frontend/.env` and set:
+
+```env
+REACT_APP_API_URL=https://your-api-host.example/api
+```
+
 ### Application URLs
 
 **Frontend:**
@@ -230,6 +217,27 @@ http://localhost:3000
 ```text
 http://localhost:5000
 ```
+
+### Tests
+
+Run the frontend production build and tests from the project root:
+
+```bash
+cd frontend
+npm run build
+npm test -- --watchAll=false
+```
+
+Run backend API and security utility tests:
+
+```bash
+cd backend
+npm test
+```
+
+For deployments, set `REACT_APP_API_URL` in the frontend environment and set
+`FRONTEND_URL` to the allowed frontend origin(s) in the backend environment.
+Production session cookies require HTTPS.
 
 ---
 
@@ -311,17 +319,10 @@ Code0 served as a development assistant, while the final implementation decision
 
 The following prompts were used to get AI assistance while reviewing and improving the PrepTrack application.
 
-### 8.1 Complete Project Review
-
-**Prompt:** Review the complete PrepTrack project, including the React frontend, Node.js and Express.js backend, and MongoDB database.
-
-**Areas covered:**
-- Project architecture and folder structure.
-- Frontend and backend integration.
-- API endpoints and functionality.
-- Authentication and authorization.
-- Database schemas and relationships.
-- Error handling, code quality, and security vulnerabilities.
+### 8.1 Security and Reliability Improvements
+- Used Code0 to identify and address security, authentication, validation, database, frontend reliability, and testing issues.
+- Reviewed the proposed implementation plan.
+- Independently verified code changes and tested existing functionality.
 
 ### 8.2 Complete Bug Audit
 
@@ -331,26 +332,23 @@ The following prompts were used to get AI assistance while reviewing and improvi
 - React rendering errors.
 - API failures and state management.
 - Authentication problems.
-- Database errors.
 - Date and time calculations.
 - Revision scheduling.
 - Goal tracking and analytics.
-- Responsive design issues.
 
-### 8.3 Security Audit
+### 8.3 Analytics Navigation Flickering Fix
 
-**Prompt:** Perform a security audit of the PrepTrack application and classify vulnerabilities according to severity.
+**Prompt:** Investigate and fix the screen blinking issue when navigating from the Analytics page to other pages.
 
 **Areas covered:**
-- JWT authentication and token handling.
-- Password hashing.
-- Protected routes and authorization.
-- User data isolation.
-- Input validation.
-- MongoDB injection vulnerabilities.
-- API security.
-- Environment variable handling.
-- Sensitive information exposure.
+- React Router navigation.
+- Unnecessary component re-renders and remounting.
+- Authentication checks and loading states.
+- API requests during navigation.
+- Shared layout components such as sidebar and navbar.
+- Smooth navigation between application pages.
+
+**Outcome:** Improved navigation stability while preserving existing application features and the purple-only UI theme.
 
 ### 8.4 UI/UX Review
 
@@ -399,7 +397,10 @@ The following prompts were used to get AI assistance while reviewing and improvi
 ## 10. Security
 
 - Passwords are hashed before storage using bcrypt.
-- JWT authentication protects private API routes.
+- Private API routes use short-lived JWTs in HttpOnly session cookies.
+- Passwords must contain at least 12 characters and fit within bcrypt's 72-byte input limit.
+- Login requests are rate limited, and logout/password changes invalidate existing sessions.
+- CORS is restricted to the configured frontend origin(s); production cookies require HTTPS.
 - User-specific records are associated with authenticated accounts.
 - Environment variables are used for sensitive configuration.
 
